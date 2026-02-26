@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@300;500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fbc2eb, #a18cd1, #ffecd2);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+
+            100% {
+                background-position: 0% 50%
+            }
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px 20px;
+            opacity: 0;
+            transform: scale(1.05);
+            transition: all 1s ease;
+            position: absolute;
+            width: 100%;
+        }
+
+        section.active {
+            opacity: 1;
+            transform: scale(1);
+            position: relative;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 30px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            background: #ff4081;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff80ab;
+            transform: scale(1.05);
+        }
+
+        /* Loader */
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 6px solid rgba(255, 255, 255, 0.3);
+            border-top: 6px solid #ff4081;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Cake */
+        .cake {
+            margin: 60px auto 0 auto;
+            width: 140px;
+            height: 90px;
+            background: #ff4081;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .candle {
+            width: 12px;
+            height: 40px;
+            background: white;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: -35px;
+            border-radius: 5px;
+        }
+
+        .flame {
+            width: 16px;
+            height: 22px;
+            background: radial-gradient(circle, #fff176 0%, #ff9800 60%, transparent 80%);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: -20px;
+            border-radius: 50%;
+            opacity: 0;
+            animation: flicker 0.2s infinite alternate;
+        }
+
+        @keyframes flicker {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Balloons */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 40px;
+            height: 50px;
+            border-radius: 50%;
+            animation: floatUp 6s linear forwards;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-120vh);
+            }
+        }
+
+        /* Gift */
+        .gift {
+            width: 100px;
+            height: 100px;
+            background: gold;
+            border-radius: 15px;
+            position: relative;
+            margin-top: 20px;
+            transition: 0.6s;
+        }
+
+        .gift::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            background: #ff4081;
+            top: 40px;
+        }
+
+        .gift.open {
+            transform: rotateX(180deg);
+        }
+
+        /* Slideshow */
+        .slideshow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 350px;
+        }
+
+        .slideshow img {
+            width: 250px;
+            height: 320px;
+            border-radius: 20px;
+            object-fit: cover;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .slideshow img.activeSlide {
+            display: block;
+            animation: fade 1s ease;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        /* Letter */
+        .letter {
+            background: white;
+            color: #333;
+            padding: 25px;
+            border-radius: 20px;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-top: 20px;
+            animation: fade 2s ease;
+        }
+
+        .final-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ff4081;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Music -->
+    <audio id="bdayMusic" src="audio/happy_birthday.mp3" loop></audio>
+
+    <!-- Loader -->
+    <section id="loader" class="active">
+        <div class="loader"></div>
+        <h3>Preparing Birthday Surprise...</h3>
+    </section>
+
+    <!-- Welcome -->
+    <section id="welcome">
+        <div class="glass">
+            <h2>Hey Dhruti 🎉</h2>
+            <p>It's your special day!</p>
+            <button onclick="startMusic(); next('cake')">Tap for a Surprise</button>
+        </div>
+    </section>
+
+    <!-- Cake -->
+    <section id="cake">
+        <div class="glass">
+            <h2>Make a Wish 🎂</h2>
+            <div class="cake">
+                <div class="candle">
+                    <div class="flame" id="flame"></div>
+                </div>
+            </div>
+            <button onclick="lightCandle()">Light Candle</button>
+        </div>
+    </section>
+
+    <!-- Gift -->
+    <section id="giftSection">
+        <div class="glass">
+            <h2>Open Your Gift 🎁</h2>
+            <div class="gift" id="gift"></div>
+            <button onclick="openGift()">Open Gift</button>
+        </div>
+    </section>
+
+    <!-- Slideshow -->
+    <section id="slideshow">
+        <div class="glass">
+            <h2>Memories 📸</h2>
+            <div class="slideshow">
+                <img src="images/pic1.jpeg" class="activeSlide">
+                <img src="images/pic2.jpeg">
+                <img src="images/pic3.jpeg">
+                <img src="images/pic4.jpeg">
+                <img src="images/pic5.jpeg">
+                <img src="images/pic6.jpeg">
+                <img src="images/pic7.jpeg">
+                <img src="images/pic8.jpeg">
+                <img src="images/pic9.jpeg">
+                <img src="images/pic10.jpeg">
+                <img src="images/pic11.jpeg">
+                <img src="images/pic12.jpeg">
+            </div>
+        </div>
+    </section>
+
+    <!-- Letter -->
+    <section id="letter">
+        <div class="glass">
+            <h2>For You 💌</h2>
+            <div class="letter">
+                Hey Dhruti ❤️<br><br>
+                Even though it's been a long time since we last talked, I want you to know that you’ve always been a
+                special part of my memories. On your birthday, I wish you endless happiness, laughter, and all the love
+                you deserve. May this year bring you new adventures, beautiful moments, and everything that makes your
+                heart smile.<br><br>
+                Happy Birthday Dhruti ! 🎉🎂✨
+            </div>
+            <button onclick="showFinal()">One Last Thing</button>
+        </div>
+    </section>
+
+    <!-- Final -->
+    <section id="final">
+        <div class="glass">
+            <div class="final-text">
+                Hope you enjoyed every moment of this surprise! ✨ ✨<br><br>
+                Happy Birthday Once Again - Wishing you a year filled with laughter, and endless happiness. ❤️
+            </div>
+        </div>
+    </section>
+
+    <script>
+        setTimeout(() => next('welcome'), 3000);
+        function next(id) {
+            document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+        }
+
+        function showFinal() {
+            next('final');
+            setTimeout(() => { location.reload(); }, 5000);
+        }
+
+
+        function startMusic() {
+            const music = document.getElementById("bdayMusic");
+            music.play(); // starts audio after user interaction
+        }
+
+
+        function lightCandle() {
+            document.getElementById("flame").style.opacity = 1;
+            createBalloons();
+            setTimeout(() => next('giftSection'), 4000);
+        }
+
+        function createBalloons() {
+            for (let i = 0; i < 8; i++) {
+                let balloon = document.createElement("div");
+                balloon.classList.add("balloon");
+                balloon.style.left = Math.random() * 100 + "vw";
+                balloon.style.background = `hsl(${Math.random() * 360},70%,60%)`;
+                document.body.appendChild(balloon);
+                setTimeout(() => balloon.remove(), 6000);
+            }
+        }
+
+        function openGift() {
+            document.getElementById("gift").classList.add("open");
+            setTimeout(() => {
+                next('slideshow');
+                startSlideshow();
+            }, 1000);
+        }
+
+        let slideshowInterval;
+        function startSlideshow() {
+            let slides = document.querySelectorAll(".slideshow img");
+            let index = 0;
+            slideshowInterval = setInterval(() => {
+                slides[index].classList.remove("activeSlide");
+                index = (index + 1) % slides.length;
+                slides[index].classList.add("activeSlide");
+
+                if (index === slides.length - 1) {
+                    clearInterval(slideshowInterval);
+                    setTimeout(() => next('letter'), 3000);
+                }
+            }, 2000);
+        }
+    </script>
+</body>
+
+</html>
